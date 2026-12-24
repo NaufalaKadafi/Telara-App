@@ -205,8 +205,9 @@
     transform: scaleY(0.08);
   }
 }
-.tirai span {
-  animation: ubin-buka 0.42s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+.tirai {
+  will-change: transform;
+  animation: tirai-naik 0.95s 0.08s cubic-bezier(0.65, 0, 0.2, 1) forwards;
 }
 .cap-masuk {
   animation: cap 0.5s 0.75s cubic-bezier(0.34, 1.7, 0.5, 1) backwards;
@@ -225,10 +226,9 @@
   background: linear-gradient(transparent, rgb(227 154 77 / 0.45));
   animation: pindai 2.6s ease-in-out infinite alternate;
 }
-@keyframes ubin-buka {
+@keyframes tirai-naik {
   to {
-    transform: scale(0) rotate(45deg);
-    visibility: hidden;
+    transform: translate3d(0, -101%, 0);
   }
 }
 @keyframes cap {

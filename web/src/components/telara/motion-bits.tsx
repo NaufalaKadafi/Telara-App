@@ -1,13 +1,21 @@
 "use client";
 
 import { motion, useInView, useReducedMotion, useScroll, useSpring } from "motion/react";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import SplitText, { type SplitTextEffect } from "@/components/SplitText";
+import { saatDekat } from "@/lib/saat-dekat";
 
 /** Judul yang hurufnya bangkit satu per satu saat terlihat. */
-export function Judul({ children, tag = "h2", effect = "flip", className = "judul" }: { children: string; tag?: "h1" | "h2"; effect?: SplitTextEffect; className?: string }) {
+export function Judul({ children, tag: Tag = "h2", effect = "flip", className = "judul" }: { children: string; tag?: "h1" | "h2"; effect?: SplitTextEffect; className?: string }) {
+  const ref = useRef<HTMLHeadingElement>(null);
+  // Memecah huruf itu berat, jadi judul di bawah layar menunggu sampai hampir terlihat.
+  const [dekat, setDekat] = useState(Tag === "h1");
+  useEffect(() => {
+    if (ref.current) return saatDekat(ref.current, () => setDekat(true));
+  }, []);
+  if (!dekat) return <Tag ref={ref} className={className}>{children}</Tag>;
   return (
-    <SplitText tag={tag} text={children} effect={effect} splitType="words, chars" textAlign="left" delay={16} duration={0.7} threshold={0.15} rootMargin="0px" className={className} />
+    <SplitText tag={Tag} text={children} effect={effect} splitType="words, chars" textAlign="left" delay={16} duration={0.7} threshold={0.15} rootMargin="0px" className={className} />
   );
 }
 
