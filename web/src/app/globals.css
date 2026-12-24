@@ -1,0 +1,280 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-dm-sans);
+  --font-heading: var(--font-lora);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: #F6EEDF;
+  --foreground: #3B2314;
+  --card: #FFFAF1;
+  --card-foreground: #3B2314;
+  --popover: #FFFAF1;
+  --popover-foreground: #3B2314;
+  --primary: #3B2314;
+  --primary-foreground: #F6EEDF;
+  --secondary: #EADFCB;
+  --secondary-foreground: #3B2314;
+  --muted: #EADFCB;
+  --muted-foreground: #6B4F3D;
+  --accent: #B5581C;
+  --accent-foreground: #FFFFFF;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #DCCDB4;
+  --input: #DCCDB4;
+  --ring: #B5581C;
+  --chart-1: #3B2314;
+  --chart-2: #B5581C;
+  --chart-3: #E39A4D;
+  --chart-4: #8A6A52;
+  --chart-5: #CDB794;
+  --radius: 0.625rem;
+  --sidebar: #FFFAF1;
+  --sidebar-foreground: #3B2314;
+  --sidebar-primary: #3B2314;
+  --sidebar-primary-foreground: #F6EEDF;
+  --sidebar-accent: #EADFCB;
+  --sidebar-accent-foreground: #3B2314;
+  --sidebar-border: #DCCDB4;
+  --sidebar-ring: #B5581C;
+}
+
+.dark {
+  --background: #24140B;
+  --foreground: #F6EEDF;
+  --card: #3B2314;
+  --card-foreground: #F6EEDF;
+  --popover: #3B2314;
+  --popover-foreground: #F6EEDF;
+  --primary: #E39A4D;
+  --primary-foreground: #24140B;
+  --secondary: #4D3120;
+  --secondary-foreground: #F6EEDF;
+  --muted: #4D3120;
+  --muted-foreground: #CDB794;
+  --accent: #E39A4D;
+  --accent-foreground: #24140B;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: #5A3C29;
+  --input: #5A3C29;
+  --ring: #E39A4D;
+  --chart-1: #E39A4D;
+  --chart-2: #F6EEDF;
+  --chart-3: #B5581C;
+  --chart-4: #CDB794;
+  --chart-5: #8A6A52;
+  --sidebar: #3B2314;
+  --sidebar-foreground: #F6EEDF;
+  --sidebar-primary: #E39A4D;
+  --sidebar-primary-foreground: #24140B;
+  --sidebar-accent: #4D3120;
+  --sidebar-accent-foreground: #F6EEDF;
+  --sidebar-border: #5A3C29;
+  --sidebar-ring: #E39A4D;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+@theme inline {
+  --color-sangrai: #3b2314;
+  --color-tembaga: #b5581c;
+  --color-krim: #f6eedf;
+  --color-amber-telara: #e39a4d;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@utility wadah {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 4rem);
+}
+@utility judul {
+  font-family: var(--font-lora), Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 4.6vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+@utility tombol {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  padding: 0.625rem 1.375rem;
+  font-weight: 600;
+  text-align: center;
+  transition: translate 150ms, background-color 150ms;
+  &:hover {
+    translate: 0 -2px;
+  }
+  &:focus-visible {
+    outline: 3px solid var(--color-amber-telara);
+    outline-offset: 3px;
+  }
+}
+
+.kucing-kepala {
+  animation: kucing-muncul 0.9s 0.35s cubic-bezier(0.34, 1.5, 0.64, 1) backwards;
+}
+.kucing-mata {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kucing-kedip 5.5s 2s infinite;
+}
+@keyframes kucing-muncul {
+  from {
+    transform: translateY(112px);
+  }
+}
+@keyframes kucing-kedip {
+  0%,
+  95%,
+  100% {
+    transform: scaleY(1);
+  }
+  97.5% {
+    transform: scaleY(0.08);
+  }
+}
+.tirai span {
+  animation: ubin-buka 0.42s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+}
+.cap-masuk {
+  animation: cap 0.5s 0.75s cubic-bezier(0.34, 1.7, 0.5, 1) backwards;
+}
+.baris-masuk {
+  animation: baris-nyala 1.2s 0.75s ease-out;
+}
+.qr-terima {
+  animation: qr-pantul 0.5s 0.85s ease-out;
+}
+.garis-pindai {
+  position: absolute;
+  inset-inline: 0;
+  height: 34%;
+  border-bottom: 4px solid var(--color-tembaga);
+  background: linear-gradient(transparent, rgb(227 154 77 / 0.45));
+  animation: pindai 2.6s ease-in-out infinite alternate;
+}
+@keyframes ubin-buka {
+  to {
+    transform: scale(0) rotate(45deg);
+    visibility: hidden;
+  }
+}
+@keyframes cap {
+  from {
+    transform: scale(3.2) rotate(-25deg);
+    opacity: 0;
+  }
+}
+@keyframes baris-nyala {
+  0% {
+    background: transparent;
+  }
+  25% {
+    background: rgb(227 154 77 / 0.45);
+  }
+}
+@keyframes qr-pantul {
+  40% {
+    transform: scale(1.14) rotate(-3deg);
+  }
+}
+@keyframes pindai {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(194%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tirai,
+  .garis-pindai {
+    display: none !important;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

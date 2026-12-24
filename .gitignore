@@ -1,0 +1,6 @@
+# Materi kit merek asli (disimpan lokal)
+/Telara kit/
+
+node_modules/
+.env*
+.DS_Store
